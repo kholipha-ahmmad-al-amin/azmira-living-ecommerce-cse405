@@ -28,6 +28,7 @@
 \usepackage{fancyhdr}
 \usepackage{microtype}
 \usepackage{xurl}
+\usepackage{needspace}
 \usepackage[colorlinks=true,linkcolor=forest,urlcolor=terra,citecolor=forest]{hyperref}
 
 \definecolor{forest}{HTML}{123B2F}
@@ -40,13 +41,13 @@
 \captionsetup{font=small,labelfont={bf,color=forest}}
 \setlist{itemsep=2pt,topsep=4pt}
 \renewcommand{\arraystretch}{1.25}
-\setlength{\parskip}{5pt}
+\setlength{\parskip}{4pt}
 \setlength{\parindent}{0pt}
 
 \titleformat{\section}{\Large\bfseries\color{forest}}{\thesection}{0.7em}{}
   [\vspace{3pt}{\color{terra}\titlerule[1.1pt]}]
 \titleformat{\subsection}{\large\bfseries\color{forest}}{\thesubsection}{0.7em}{}
-\titlespacing{\section}{0pt}{22pt}{10pt}
+\titlespacing{\section}{0pt}{16pt}{8pt}
 \titlespacing{\subsection}{0pt}{14pt}{5pt}
 
 \pagestyle{fancy}
@@ -58,6 +59,14 @@
 \renewcommand{\headrule}{\color{gold}\hrule width\headwidth height\headrulewidth}
 
 \newcommand{\code}[1]{\texttt{#1}}
+
+% Page discipline, the way a person lays out a report by hand:
+% a heading never sits alone at the foot of a page, a list never
+% leaves its last item alone at the top of the next page, and a
+% paragraph never leaves a single line behind.
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
 
 \begin{document}
 
@@ -115,6 +124,20 @@
 % ---------------------------------------------------------------
 \pagenumbering{roman}
 \tableofcontents
+
+\vspace{10mm}
+\begin{center}
+\colorbox{softbg}{\parbox{0.86\textwidth}{
+\textbf{\color{forest}For the teacher, in thirty seconds}\\[4pt]
+Open \code{index.html} from the project folder, or visit the live link in
+Section 1. Sign in as Azmira Akter with
+\code{azmira@student.adust.edu.bd} and password \code{Azmira@405} to see
+the admin panel. Manager and customer demo accounts are listed in
+Section 4, and what each role may do is in Section 5. Screenshots of the
+main screens are in Section 10, so the report can be read on its own
+without opening the website.
+}}
+\end{center}
 \newpage
 \pagenumbering{arabic}
 
@@ -135,11 +158,10 @@ products, users, cart, wishlist, orders and coupons, is stored in the browser
 localStorage, so every change is remembered between visits.
 
 The project has two main sides. The storefront is for customers: browsing,
-searching, filtering, wishlist, cart, coupon codes and checkout. The admin
-panel is for the store team: a sales dashboard with a revenue chart, product
-management, order management, coupon management, user role management and
-store settings. Access to each side is controlled by role based access
-control, described in Section~\ref{sec:rbac}.
+searching, filtering, wishlist, cart, coupons and checkout. The admin panel
+is for the store team: dashboard, products, orders, coupons, user roles and
+store settings. Role based access control, described in
+Section~\ref{sec:rbac}, decides who may use each side.
 
 A live version is available at
 \url{https://azmira-living-cse405.pages.dev/} and the source code is kept in
@@ -150,31 +172,32 @@ the public GitHub repository
 
 \begin{itemize}
   \item Build a fully functional e-commerce website using only HTML, CSS and JavaScript.
-  \item Apply semantic HTML, modern CSS layout with Grid and Flexbox, and responsive design.
-  \item Design four separate layouts for mobile, tablet, laptop and desktop screens.
+  \item Apply semantic HTML and modern CSS Grid and Flexbox, with four
+        separate layouts for mobile, tablet, laptop and desktop screens.
   \item Create a complete brand identity with hand coded SVG: logo, favicon,
         share image and background pattern.
   \item Implement client side state management with localStorage.
   \item Implement authentication with registration, login and logout.
   \item Implement role based access control for admin, manager, customer and guest.
   \item Build an admin panel with dashboard statistics and a Canvas chart.
-  \item Add premium motion design that respects reduced motion settings.
+  \item Add motion design: staggered reveals, a fly to cart animation, animated counters.
 \end{itemize}
 
 \section{Features}
 
 \subsection{Storefront}
 \begin{itemize}
-  \item Hero section with floating product cards and store statistics.
+  \item Editorial hero with arch shaped photographs and a price tag card.
   \item Shop by category tiles for Fashion, Electronics, Home and Beauty.
   \item Live search, category filter, price range slider and five sorting options.
   \item Product quick view modal with quantity picker and related products.
   \item Wishlist with a heart toggle on every product card.
   \item Cart drawer with quantity controls, free delivery progress bar and coupon codes.
-  \item Checkout with Cash on Delivery, bKash and Card payment options.
-  \item Order confirmation, and stock reduces automatically after an order.
+  \item Checkout with Cash on Delivery, bKash and Card payment options,
+        order confirmation, and stock reduces automatically after an order.
 \end{itemize}
 
+\needspace{8\baselineskip}
 \subsection{Accounts and Profile}
 \begin{itemize}
   \item Registration with validation. New accounts always start as customer.
@@ -184,6 +207,7 @@ the public GitHub repository
         university and course on the profile page.
 \end{itemize}
 
+\needspace{8\baselineskip}
 \subsection{Admin Panel}
 \begin{itemize}
   \item Dashboard: total revenue, orders, products and registered users.
@@ -220,6 +244,7 @@ Customer & \code{customer@azmiraliving.shop} & \code{Customer@405} \\
 Coupon codes to try in the cart: \code{AZMIRA10} for 10 percent off,
 \code{STUDENT15} for 15 percent off and \code{WELCOME5} for 5 percent off.
 
+\clearpage
 \section{Role Based Access Control}
 \label{sec:rbac}
 
@@ -278,7 +303,7 @@ letter A shaped like a shopping bag, with a small leaf at the top for the
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{assets/brand/og-image.png}
+\includegraphics[width=0.46\textwidth]{assets/brand/og-image.png}
 \caption{Open Graph share image, designed in SVG and exported to PNG.}
 \end{figure}
 
@@ -315,13 +340,11 @@ Desktop & 1441px and wider &
 
 The visual direction is a Dhaka boutique shelf: warm ivory surfaces, deep
 forest green and one terracotta accent, Fraunces display type with Hind
-Siliguri, a Bangladeshi typeface, for body text. Motion is used where it
-explains something: hero headline lines rise in sequence, product rows
-stagger in on scroll, the product photo flies to the cart button when an
-item is added, numbers count up, and the admin revenue bars grow with the
-best day highlighted. A thin scroll progress line and a custom scrollbar in
-the store colours finish the interface. Reduced motion settings turn all of
-this off.
+Siliguri, a Bangladeshi typeface, for body text. Motion explains: hero
+lines rise in sequence, product rows stagger in, the product photo flies
+to the cart button, numbers count up, and the admin revenue bars grow
+with the best day highlighted. A thin scroll progress line and a custom
+scrollbar in the store colours finish the interface.
 
 Every layout was tested in a real browser at 390, 768, 1366 and 1920 pixel
 widths. The home page, shop, login, checkout and admin panel were checked for
@@ -366,32 +389,34 @@ azmira-living-ecommerce-cse405/
   README.md             Run instructions and demo accounts
 \end{verbatim}
 
+\needspace{14\baselineskip}
 \section{Screenshots}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{assets/screenshots/home.jpg}
+\includegraphics[width=0.88\textwidth]{assets/screenshots/home.jpg}
 \caption{Home page with hero section, SVG background pattern and floating product cards.}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{assets/screenshots/shop.jpg}
+\includegraphics[width=0.88\textwidth]{assets/screenshots/shop.jpg}
 \caption{Shop page with category filters, price range, sorting and live search.}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{assets/screenshots/login.jpg}
+\includegraphics[width=0.88\textwidth]{assets/screenshots/login.jpg}
 \caption{Login page with one-click demo accounts for each role.}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{assets/screenshots/admin.jpg}
+\includegraphics[width=0.88\textwidth]{assets/screenshots/admin.jpg}
 \caption{Admin dashboard of Azmira Akter with statistics and revenue chart.}
 \end{figure}
 
+\needspace{9\baselineskip}
 \section{How to Run}
 
 \begin{enumerate}
@@ -407,6 +432,7 @@ azmira-living-ecommerce-cse405/
 After testing, open Admin Panel, then Store settings, then Reset demo data.
 The store returns to its original state, exactly as this report describes.
 
+\needspace{10\baselineskip}
 \section{Limitations and Future Work}
 
 \begin{itemize}
@@ -419,6 +445,7 @@ The store returns to its original state, exactly as this report describes.
         Bangla language option and a real backend with an API.
 \end{itemize}
 
+\needspace{12\baselineskip}
 \section{Conclusion}
 
 Azmira Living shows that a complete, premium looking e-commerce system can be
