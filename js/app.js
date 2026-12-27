@@ -422,7 +422,7 @@
               '<span class="count">' + list.length + " product" + (list.length === 1 ? "" : "s") + " found</span>" +
             "</div>" +
             (list.length
-              ? '<div class="product-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">' + list.map(productCard).join("") + "</div>"
+              ? '<div class="product-grid cols-3">' + list.map(productCard).join("") + "</div>"
               : '<div class="empty"><h3>No products match</h3><p>Try a different search word or clear the filters.</p></div>') +
           "</div>" +
         "</div>" +
@@ -867,7 +867,7 @@
         : '<div class="empty"><h3>No orders yet</h3><p>Your orders will appear here after checkout.</p></div>';
     } else if (tab === "wishlist") {
       body = wished.length
-        ? '<div class="product-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">' + wished.map(productCard).join("") + "</div>"
+        ? '<div class="product-grid cols-3">' + wished.map(productCard).join("") + "</div>"
         : '<div class="empty"><h3>Wishlist is empty</h3><p>Tap the heart on any product to save it here.</p></div>';
     } else if (tab === "settings") {
       body =
@@ -1095,7 +1095,7 @@
         '<div class="stat-card"><span>Registered users</span><strong>' + db.users.length + "</strong><small>across all roles</small></div>" +
       "</div>" +
       '<div class="chart-card"><h3 style="margin-bottom:14px">Revenue by day</h3><canvas id="revChart" aria-label="Revenue chart"></canvas></div>' +
-      '<div class="two-col" style="grid-template-columns:1fr 1fr">' +
+      '<div class="dash-panels">' +
         '<div class="panel"><h3>Latest orders</h3>' +
           db.orders.slice(0, 5).map(function (o) {
             return '<div class="order-line"><span><strong>' + esc(o.id) + "</strong> | " + esc(o.name) + '</span>' +
@@ -1124,12 +1124,12 @@
       '<div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Rating</th><th>Actions</th></tr></thead><tbody>' +
       db.products.map(function (p) {
         return "<tr>" +
-          '<td><span class="td-product"><img src="' + esc(p.img) + '" alt="">' + esc(p.name) + "</span></td>" +
-          "<td>" + esc(p.category) + "</td>" +
-          "<td><strong>" + taka(p.price) + "</strong>" + (p.oldPrice ? '<br><span class="old-price">' + taka(p.oldPrice) + "</span>" : "") + "</td>" +
-          '<td>' + (p.stock <= 8 ? '<strong style="color:var(--bad)">' + p.stock + "</strong>" : p.stock) + "</td>" +
-          "<td>" + p.rating.toFixed(1) + " (" + p.reviews + ")</td>" +
-          '<td><span class="row-actions"><button class="mini-btn" data-edit="' + p.id + '">Edit</button>' +
+          '<td data-label="Product"><span class="td-product"><img src="' + esc(p.img) + '" alt="">' + esc(p.name) + "</span></td>" +
+          "<td data-label=\"Category\">" + esc(p.category) + "</td>" +
+          "<td data-label=\"Price\"><strong>" + taka(p.price) + "</strong>" + (p.oldPrice ? '<br><span class="old-price">' + taka(p.oldPrice) + "</span>" : "") + "</td>" +
+          '<td data-label="Stock">' + (p.stock <= 8 ? '<strong style="color:var(--bad)">' + p.stock + "</strong>" : p.stock) + "</td>" +
+          "<td data-label=\"Rating\">" + p.rating.toFixed(1) + " (" + p.reviews + ")</td>" +
+          '<td data-label="Actions"><span class="row-actions"><button class="mini-btn" data-edit="' + p.id + '">Edit</button>' +
           (canDelete ? '<button class="mini-btn danger" data-del="' + p.id + '">Delete</button>' : "") +
           "</span></td></tr>";
       }).join("") +
@@ -1226,12 +1226,12 @@
       "<h3 style=\"font-size:1.4rem;margin-bottom:16px\">Orders (" + db.orders.length + ")</h3>" +
       '<div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Payment</th><th>Total</th><th>Status</th></tr></thead><tbody>' +
       db.orders.map(function (o) {
-        return "<tr><td><strong>" + esc(o.id) + '</strong><br><span class="stock-note">' + esc(o.date) + "</span></td>" +
-          "<td>" + esc(o.name) + '<br><span class="stock-note">' + esc(o.phone) + "<br>" + esc(o.address) + "</span></td>" +
-          "<td>" + o.items.map(function (i) { return esc(i.name) + " × " + i.qty; }).join("<br>") + "</td>" +
-          "<td>" + esc(o.payment) + "</td>" +
-          "<td><strong>" + taka(o.total) + "</strong></td>" +
-          '<td><select class="inline" data-order-status="' + esc(o.id) + '">' +
+        return "<tr><td data-label=\"Order\"><strong>" + esc(o.id) + '</strong><br><span class="stock-note">' + esc(o.date) + "</span></td>" +
+          "<td data-label=\"Customer\">" + esc(o.name) + '<br><span class="stock-note">' + esc(o.phone) + "<br>" + esc(o.address) + "</span></td>" +
+          "<td data-label=\"Items\">" + o.items.map(function (i) { return esc(i.name) + " × " + i.qty; }).join("<br>") + "</td>" +
+          "<td data-label=\"Payment\">" + esc(o.payment) + "</td>" +
+          "<td data-label=\"Total\"><strong>" + taka(o.total) + "</strong></td>" +
+          '<td data-label="Status"><select class="inline" data-order-status="' + esc(o.id) + '">' +
             statuses.map(function (s) {
               return '<option' + (o.status === s ? " selected" : "") + ">" + s + "</option>";
             }).join("") + "</select></td></tr>";
@@ -1258,10 +1258,10 @@
       '<div class="table-wrap" style="margin-bottom:22px"><table><thead><tr><th>Code</th><th>Discount</th><th>Status</th>' +
       (canWrite ? "<th>Actions</th>" : "") + "</tr></thead><tbody>" +
       db.coupons.map(function (c) {
-        return "<tr><td><strong>" + esc(c.code) + "</strong></td><td>" + c.percent + "% off</td>" +
-          "<td>" + (c.active ? '<span class="status-pill Delivered">Active</span>' : '<span class="status-pill Cancelled">Off</span>') + "</td>" +
+        return "<tr><td data-label=\"Code\"><strong>" + esc(c.code) + "</strong></td><td data-label=\"Discount\">" + c.percent + "% off</td>" +
+          "<td data-label=\"Status\">" + (c.active ? '<span class="status-pill Delivered">Active</span>' : '<span class="status-pill Cancelled">Off</span>') + "</td>" +
           (canWrite
-            ? '<td><span class="row-actions"><button class="mini-btn" data-coupon-toggle="' + esc(c.code) + '">' + (c.active ? "Turn off" : "Turn on") + "</button>" +
+            ? '<td data-label="Actions"><span class="row-actions"><button class="mini-btn" data-coupon-toggle="' + esc(c.code) + '">' + (c.active ? "Turn off" : "Turn on") + "</button>" +
               '<button class="mini-btn danger" data-coupon-del="' + esc(c.code) + '">Delete</button></span></td>'
             : "") +
           "</tr>";
@@ -1313,10 +1313,10 @@
       "Admin: full control. Manager: products and orders. Customer: shopping and own orders.</p>" +
       '<div class="table-wrap"><table><thead><tr><th>User</th><th>Email</th><th>Phone</th><th>Role</th></tr></thead><tbody>' +
       db.users.map(function (u) {
-        return "<tr><td><span class=\"td-product\"><span class=\"avatar\" style=\"width:40px;height:40px;font-size:.85rem\">" + esc(initials(u.name)) + "</span>" +
+        return "<tr><td data-label=\"User\"><span class=\"td-product\"><span class=\"avatar\" style=\"width:40px;height:40px;font-size:.85rem\">" + esc(initials(u.name)) + "</span>" +
           esc(u.name) + (u.studentId ? '<br><span class="stock-note">ID ' + esc(u.studentId) + "</span>" : "") + "</span></td>" +
-          "<td>" + esc(u.email) + "</td><td>" + esc(u.phone || "-") + "</td>" +
-          '<td><select class="inline" data-user-role="' + esc(u.email) + '"' + (u.email === me.email ? " disabled title=\"You cannot change your own role\"" : "") + ">" +
+          "<td data-label=\"Email\">" + esc(u.email) + "</td><td data-label=\"Phone\">" + esc(u.phone || "-") + "</td>" +
+          '<td data-label="Role"><select class="inline" data-user-role="' + esc(u.email) + '"' + (u.email === me.email ? " disabled title=\"You cannot change your own role\"" : "") + ">" +
             ["admin", "manager", "customer"].map(function (r) {
               return '<option value="' + r + '"' + (u.role === r ? " selected" : "") + ">" + r + "</option>";
             }).join("") + "</select></td></tr>";

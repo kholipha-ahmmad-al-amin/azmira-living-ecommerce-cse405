@@ -1,0 +1,29 @@
+<!-- Repeating background pattern for the hero, login side panel
+     and student card. Soft arches, leaves and dots in the store
+     colours, kept very light so text stays easy to read.
+     Tile size is 240 by 240 and it repeats seamlessly. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <g fill="none" stroke="#faf6ef" stroke-opacity="0.12" stroke-width="1.6">
+    <path d="M30 120 L30 62 A30 30 0 0 1 90 62 L90 120"/>
+    <path d="M42 120 L42 68 A18 18 0 0 1 78 68 L78 120"/>
+    <path d="M150 240 L150 182 A30 30 0 0 1 210 182 L210 240"/>
+    <path d="M162 240 L162 188 A18 18 0 0 1 198 188 L198 240"/>
+    <path d="M150 0 L150 2 A30 30 0 0 1 210 2 L210 0" stroke-opacity="0"/>
+    <circle cx="180" cy="60" r="26"/>
+    <circle cx="60" cy="180" r="26"/>
+  </g>
+  <g fill="none" stroke="#c96f4a" stroke-opacity="0.16" stroke-width="1.6" stroke-linecap="round">
+    <path d="M168 84 C180 70 196 66 210 72 C204 88 190 96 176 94 C170 92 166 89 168 84 Z"/>
+    <path d="M172 90 C184 80 196 75 207 73"/>
+    <path d="M48 204 C60 190 76 186 90 192 C84 208 70 216 56 214 C50 212 46 209 48 204 Z"/>
+    <path d="M52 210 C64 200 76 195 87 193"/>
+  </g>
+  <g fill="#c9a86a" fill-opacity="0.35">
+    <circle cx="120" cy="36" r="3"/>
+    <circle cx="24" cy="156" r="3"/>
+    <circle cx="216" cy="132" r="3"/>
+    <circle cx="120" cy="216" r="3"/>
+    <circle cx="132" cy="120" r="2.2"/>
+    <circle cx="108" cy="132" r="2.2"/>
+  </g>
+</svg>

@@ -1,0 +1,429 @@
+% Azmira Living project report
+% CSE405, Azmira Akter, Student ID 222-0253-203
+% Department of Computer Science and Engineering (CSE)
+% Atish Dipankar University of Science and Technology (ADUST)
+%
+% Compile with LuaLaTeX:
+%   lualatex REPORT.tex
+%   lualatex REPORT.tex   (second run for the table of contents)
+% The source also compiles with XeLaTeX and Tectonic.
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{DejaVu Sans Mono}[Scale=0.86]
+
+\usepackage[top=22mm,bottom=22mm,left=20mm,right=20mm,headheight=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=forest,urlcolor=terra,citecolor=forest]{hyperref}
+
+\definecolor{forest}{HTML}{123B2F}
+\definecolor{terra}{HTML}{C96F4A}
+\definecolor{gold}{HTML}{C9A86A}
+\definecolor{softbg}{HTML}{F6F0E2}
+\definecolor{muted}{HTML}{5C6A62}
+\definecolor{adustblue}{HTML}{1D3A7A}
+
+\captionsetup{font=small,labelfont={bf,color=forest}}
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+
+\titleformat{\section}{\Large\bfseries\color{forest}}{\thesection}{0.7em}{}
+  [\vspace{-4pt}{\color{terra}\titlerule[1.1pt]}]
+\titleformat{\subsection}{\large\bfseries\color{forest}}{\thesubsection}{0.7em}{}
+\titlespacing{\section}{0pt}{20pt}{8pt}
+\titlespacing{\subsection}{0pt}{14pt}{5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted} Azmira Living, CSE405 Project Report}
+\fancyhead[R]{\small\sffamily\color{muted} 222-0253-203}
+\fancyfoot[C]{\small\sffamily\color{muted} Azmira Akter, Dept. of CSE, ADUST \quad|\quad Page \thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\color{gold}\hrule width\headwidth height\headrulewidth}
+
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+% ---------------------------------------------------------------
+% Cover page
+% ---------------------------------------------------------------
+\begin{titlepage}
+\begin{center}
+
+\includegraphics[width=34mm]{assets/brand/adust-logo.png}
+
+\vspace{8mm}
+{\LARGE\bfseries\color{adustblue} Atish Dipankar University\\[2pt] of Science and Technology\par}
+\vspace{3mm}
+{\large\color{muted} Faculty of Engineering and Technology\par}
+\vspace{1mm}
+{\large\bfseries\color{forest} Department of Computer Science and Engineering (CSE)\par}
+
+\vspace{10mm}
+{\color{terra}\rule{58mm}{1.4pt}\par}
+\vspace{7mm}
+{\Huge\bfseries\color{forest} Azmira Living\par}
+\vspace{3mm}
+{\Large A Premium E-Commerce Website with\\ Admin Panel and Role Based Access Control\par}
+\vspace{4mm}
+{\large\color{muted} Built with Vanilla HTML, CSS and JavaScript\par}
+\vspace{7mm}
+{\color{terra}\rule{58mm}{1.4pt}\par}
+
+\vspace{10mm}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Course} & CSE405 \\
+\textbf{Semester} & Fall 2026 \\
+\textbf{Section} & SCE-1 \\
+\midrule
+\textbf{Submitted by} & Azmira Akter \\
+\textbf{Student ID} & 222-0253-203 \\
+\textbf{Program} & B.Sc. in Computer Science and Engineering \\
+\midrule
+\textbf{Submitted to} & Ismot Ara Mam \\
+& Course Teacher, CSE405 \\
+& Department of CSE, ADUST \\
+\bottomrule
+\end{tabular}
+
+\vfill
+{\color{muted} Sector-15, Uttara Model Town, Dhaka, Bangladesh\par}
+\vspace{2mm}
+{\color{muted} December 2026\par}
+
+\end{center}
+\end{titlepage}
+
+% ---------------------------------------------------------------
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+% ---------------------------------------------------------------
+\section{Project Description}
+
+Azmira Living is a complete e-commerce website designed and developed by
+Azmira Akter (Student ID: 222-0253-203), Department of Computer Science and
+Engineering, Atish Dipankar University of Science and Technology, as a course
+project for CSE405 in the Fall 2026 semester.
+
+The store sells fashion, electronics, home and beauty products, with a
+catalogue of 28 products across four categories. The whole application is
+written in vanilla HTML, CSS and JavaScript. No framework, library or build
+tool is used, so the project runs by simply opening \code{index.html} in a
+browser, or by serving the folder with any static host. All data, including
+products, users, cart, wishlist, orders and coupons, is stored in the browser
+localStorage, so every change is remembered between visits.
+
+The project has two main sides. The storefront is for customers: browsing,
+searching, filtering, wishlist, cart, coupon codes and checkout. The admin
+panel is for the store team: a sales dashboard with a revenue chart, product
+management, order management, coupon management, user role management and
+store settings. Access to each side is controlled by role based access
+control, described in Section~\ref{sec:rbac}.
+
+A live version is available at
+\url{https://azmira-living-cse405.pages.dev/} and the source code is kept in
+the public GitHub repository
+\url{https://github.com/kholipha-ahmmad-al-amin/azmira-living-ecommerce-cse405}.
+
+\section{Objectives}
+
+\begin{itemize}
+  \item Build a fully functional e-commerce website using only HTML, CSS and JavaScript.
+  \item Apply semantic HTML, modern CSS layout with Grid and Flexbox, and responsive design.
+  \item Design four separate layouts for mobile, tablet, laptop and desktop screens.
+  \item Create a complete brand identity with hand coded SVG: logo, favicon,
+        share image and background pattern.
+  \item Implement client side state management with localStorage.
+  \item Implement authentication with registration, login and logout.
+  \item Implement role based access control for admin, manager, customer and guest.
+  \item Build an admin panel with dashboard statistics and a Canvas chart.
+  \item Add premium motion design that respects reduced motion settings.
+\end{itemize}
+
+\section{Features}
+
+\subsection{Storefront}
+\begin{itemize}
+  \item Hero section with floating product cards and store statistics.
+  \item Shop by category tiles for Fashion, Electronics, Home and Beauty.
+  \item Live search, category filter, price range slider and five sorting options.
+  \item Product quick view modal with quantity picker and related products.
+  \item Wishlist with a heart toggle on every product card.
+  \item Cart drawer with quantity controls, free delivery progress bar and coupon codes.
+  \item Checkout with Cash on Delivery, bKash and Card payment options.
+  \item Order confirmation, and stock reduces automatically after an order.
+\end{itemize}
+
+\subsection{Accounts and Profile}
+\begin{itemize}
+  \item Registration with validation. New accounts always start as customer.
+  \item Login and logout, with one-click demo account buttons for presentation.
+  \item Profile page with overview, my orders, wishlist and edit profile tabs.
+  \item The admin account of Azmira Akter shows her student ID, department,
+        university and course on the profile page.
+\end{itemize}
+
+\subsection{Admin Panel}
+\begin{itemize}
+  \item Dashboard: total revenue, orders, products and registered users.
+  \item Revenue by day bar chart drawn with plain Canvas JavaScript.
+  \item Low stock alerts and latest orders.
+  \item Products: add, edit and delete, with image selection.
+  \item Orders: change status between Pending, Processing, Shipped, Delivered and Cancelled.
+  \item Coupons: add, turn on or off, and delete discount codes.
+  \item Users and roles: promote or demote any user between admin, manager and customer.
+  \item Store settings: announcement text, delivery fee and free delivery limit.
+  \item Reset demo data button, useful before a class presentation.
+\end{itemize}
+
+\section{Demo Accounts}
+
+These accounts are provided so the teacher can test every role without
+registration. The login page also has one-click buttons that fill them in.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+\toprule
+\textbf{Role} & \textbf{Email (ID)} & \textbf{Password} \\
+\midrule
+Admin, Azmira Akter & \code{azmira@student.adust.edu.bd} & \code{Azmira@405} \\
+Admin & \code{admin@azmiraliving.shop} & \code{Admin@405} \\
+Manager & \code{manager@azmiraliving.shop} & \code{Manager@405} \\
+Customer & \code{customer@azmiraliving.shop} & \code{Customer@405} \\
+\bottomrule
+\end{tabularx}
+\caption{Demo accounts for each role.}
+\end{table}
+
+Coupon codes to try in the cart: \code{AZMIRA10} for 10 percent off,
+\code{STUDENT15} for 15 percent off and \code{WELCOME5} for 5 percent off.
+
+\section{Role Based Access Control}
+\label{sec:rbac}
+
+Every protected action in the code first asks a \code{can(permission)}
+function. The permission list for each role is defined in \code{js/data.js},
+so the whole access policy can be read and changed in one place. Buttons and
+menu items that a role cannot use are hidden, and the action itself is also
+blocked if it is triggered somehow.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}X c c c c@{}}
+\toprule
+\textbf{Permission} & \textbf{Admin} & \textbf{Manager} & \textbf{Customer} & \textbf{Guest} \\
+\midrule
+Browse and search & Yes & Yes & Yes & Yes \\
+Cart and wishlist & Yes & Yes & Yes & Yes \\
+Checkout & Yes & Yes & Yes & No \\
+Own orders and profile & Yes & Yes & Yes & No \\
+Admin dashboard & Yes & Yes & No & No \\
+Add and edit products & Yes & Yes & No & No \\
+Delete products & Yes & No & No & No \\
+Update order status & Yes & Yes & No & No \\
+Manage coupons & Yes & View only & No & No \\
+Manage users and roles & Yes & No & No & No \\
+Store settings & Yes & No & No & No \\
+\bottomrule
+\end{tabularx}
+\caption{Permission matrix for the four roles.}
+\end{table}
+
+\section{Brand Identity with SVG}
+
+The complete brand identity is hand coded SVG, drawn with paths in a text
+editor. No image generator and no icon library is used. The logo mark is the
+letter A shaped like a shopping bag, with a small leaf at the top for the
+``Living'' side of the store, in deep forest green, terracotta and gold.
+
+\begin{itemize}
+  \item \code{assets/brand/logo.svg}: full logo for light backgrounds, used in the header.
+  \item \code{assets/brand/logo-light.svg}: full logo for dark backgrounds, used in the footer.
+  \item \code{assets/brand/logo-mark.svg}: the mark alone, for small spaces.
+  \item \code{assets/brand/favicon.svg}: bolder favicon version, readable at 16 pixels,
+        with PNG fallbacks for older browsers and Apple devices.
+  \item \code{assets/brand/og-image.svg} and \code{og-image.png}: 1200 by 630 share image
+        shown when the live link is shared on Facebook, Messenger, WhatsApp or LinkedIn.
+        Open Graph and Twitter Card meta tags in \code{index.html} point to it.
+  \item \code{assets/brand/bg-pattern.svg}: repeating arch and leaf background pattern
+        used in the hero, with a light version on the login panel, student card,
+        admin sidebar and footer.
+  \item \code{assets/brand/adust-logo.png}: the current official ADUST seal,
+        taken from the university website at \url{https://adust.edu.bd},
+        used on the cover page of this report.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/brand/og-image.png}
+\caption{Open Graph share image, designed in SVG and exported to PNG.}
+\end{figure}
+
+\section{Responsive Design}
+
+The interface is designed separately for four layout ranges, so each screen
+size feels made for that device instead of being a squeezed desktop page.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Layout} & \textbf{Width} & \textbf{Main decisions} \\
+\midrule
+Mobile & up to 640px &
+  Single column hero, two product columns, category chips for filters,
+  full width cart drawer, bottom sheet modal, admin sidebar becomes a
+  horizontal scroll menu, admin tables stack into labelled cards,
+  gentler motion, hover effects only on real pointers. \\
+Tablet & 641px to 1024px &
+  Two column hero, three product columns, navigation moves to its own row,
+  filters become a two column panel, admin menu becomes a horizontal bar,
+  four statistic cards in one row. \\
+Laptop & 1025px to 1440px &
+  Includes 1366px screens. Four product columns, three in the shop beside
+  the filter sidebar, full admin sidebar with four statistic cards. \\
+Desktop & 1441px and wider &
+  Wider 1320px container, larger hero and section spacing, so the design
+  breathes instead of stretching. \\
+\bottomrule
+\end{tabularx}
+\caption{The four responsive layouts.}
+\end{table}
+
+Every layout was tested in a real browser at 390, 768, 1366 and 1920 pixel
+widths. The home page, shop, login, checkout and admin panel were checked for
+horizontal overflow, and the full shopping flow was tested end to end: search,
+add to cart, coupon, login, checkout, order confirmation, then admin login
+and product management.
+
+\section{Technology}
+
+\begin{itemize}
+  \item \textbf{HTML5} semantic markup for the page shell, header, footer, cart drawer and modal.
+  \item \textbf{CSS3} with custom properties in \code{:root}, Grid, Flexbox,
+        transitions and keyframe animations. Warm ivory, deep forest green
+        and terracotta palette.
+  \item \textbf{Vanilla JavaScript} for routing between views, rendering, cart logic,
+        authentication, checkout and the whole admin panel.
+  \item \textbf{Canvas API} for the admin revenue chart, with no chart library.
+  \item \textbf{localStorage} for data persistence across page refreshes.
+  \item \textbf{Google Fonts} Fraunces for headings and Inter for body text,
+        with system font fallbacks when offline.
+  \item Product photographs are from Unsplash and are free to use.
+        Sources are listed in \code{IMAGE-CREDITS.md}.
+\end{itemize}
+
+\section{Project Structure}
+
+\begin{verbatim}
+azmira-living-ecommerce-cse405/
+  index.html            Page shell, header, footer, cart drawer, modal
+  css/
+    style.css           All styles, design tokens, responsive layouts
+  js/
+    data.js             Seed products, users, orders, coupons, RBAC matrix
+    app.js              Store logic, routing, auth, checkout, admin panel
+  assets/
+    brand/              SVG logo, favicon, OG image, pattern, ADUST seal
+    images/             Product and hero images from Unsplash
+    screenshots/        Screenshots used in this report
+  REPORT.tex            This report, LuaLaTeX source
+  REPORT.pdf            Print ready report for file submission
+  IMAGE-CREDITS.md      Image sources and licence note
+  README.md             Run instructions and demo accounts
+\end{verbatim}
+
+\section{Screenshots}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/screenshots/home.jpg}
+\caption{Home page with hero section, SVG background pattern and floating product cards.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/screenshots/shop.jpg}
+\caption{Shop page with category filters, price range, sorting and live search.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/screenshots/login.jpg}
+\caption{Login page with one-click demo accounts for each role.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/screenshots/admin.jpg}
+\caption{Admin dashboard of Azmira Akter with statistics and revenue chart.}
+\end{figure}
+
+\section{How to Run}
+
+\begin{enumerate}
+  \item Unzip the project folder.
+  \item Double click \code{index.html} to open the website in a browser.
+  \item Or run a local server inside the folder:
+        \code{python -m http.server 8000}, then open
+        \code{http://localhost:8000}.
+  \item Sign in with any demo account from Section 4 to test the roles.
+  \item To rebuild this report, run \code{lualatex REPORT.tex} twice.
+\end{enumerate}
+
+After testing, open Admin Panel, then Store settings, then Reset demo data.
+The store returns to its original state, exactly as this report describes.
+
+\section{Limitations and Future Work}
+
+\begin{itemize}
+  \item Data is stored in the browser only. A real store would use a server
+        and a database, so products and orders are shared between all visitors.
+  \item Passwords are stored as plain text for this course project. A production
+        system must hash passwords on the server and never trust the client.
+  \item Payment options are simulated. Real bKash or card payment needs a payment gateway.
+  \item Future work: product reviews, order tracking page, email notifications,
+        Bangla language option and a real backend with an API.
+\end{itemize}
+
+\section{Conclusion}
+
+Azmira Living shows that a complete, premium looking e-commerce system can be
+built with only HTML, CSS and JavaScript. The project covers the full shopping
+journey for customers and the full management workflow for the store team,
+with role based access control keeping each user inside their permitted area.
+It was a practical way to learn DOM rendering, state management, form
+handling, responsive design for four device layouts, SVG brand design and
+access control in one connected application.
+
+\vspace{10mm}
+\begin{center}
+\color{muted}
+Prepared by Azmira Akter, Student ID 222-0253-203\\
+Department of Computer Science and Engineering (CSE)\\
+Atish Dipankar University of Science and Technology (ADUST)\\
+For CSE405, Fall 2026
+\end{center}
+
+\end{document}

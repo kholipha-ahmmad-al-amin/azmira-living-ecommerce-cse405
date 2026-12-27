@@ -93,13 +93,26 @@ The matrix lives in `js/data.js` under `permissions`.
 | Manage users and roles | Yes | No | No | No |
 | Store settings | Yes | No | No | No |
 
-### Design and motion
+### Brand identity, all hand coded SVG
+- Logo mark, full logo and light logo in `assets/brand/`, drawn with SVG paths
+- SVG favicon with PNG fallbacks and an Apple touch icon
+- 1200 by 630 Open Graph share image, SVG source plus PNG export,
+  wired up with Open Graph and Twitter Card meta tags
+- Repeating arch and leaf SVG background pattern in the hero, login panel,
+  student card, admin sidebar and footer
+
+### Design, motion and responsive layouts
 - Warm ivory, deep forest green and terracotta colour palette
 - Fraunces serif headings with Inter body text
 - Scroll reveal animations, marquee strip, card hover lift, image zoom
 - Smooth cart drawer, modal pop animation and toast notifications
-- Fully responsive, with a collapsible menu on phones
-- Reduced motion support for users who prefer less animation
+- Four layouts designed separately: mobile up to 640px, tablet 641px to
+  1024px, laptop 1025px to 1440px including 1366px, desktop 1441px and wider
+- On phones the admin sidebar becomes a horizontal scroll menu and admin
+  tables stack into labelled cards, the cart drawer is full width and the
+  product modal becomes a bottom sheet
+- Hover effects only apply on devices with a real pointer, and reduced
+  motion settings are respected
 
 ### Data handling
 Cart, wishlist, users, products, orders, coupons and settings are stored in
@@ -117,8 +130,11 @@ azmira-ecommerce-cse405/
     data.js             Seed products, users, orders, coupons, RBAC matrix
     app.js              Store logic, routing, auth, checkout, admin panel
   assets/
+    brand/              Hand coded SVG logo, favicon, OG image, pattern
     images/             Product and hero images (Unsplash, free to use)
-  REPORT.html           Print ready project report for file submission
+    screenshots/        Screenshots used in the report
+  REPORT.tex            Project report source, compile with LuaLaTeX
+  REPORT.pdf            Print ready project report for file submission
   IMAGE-CREDITS.md      Image sources and licence note
   README.md             This file
 ```
