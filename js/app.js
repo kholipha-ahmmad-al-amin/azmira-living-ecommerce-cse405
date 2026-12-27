@@ -402,11 +402,17 @@
         "</div>" +
       "</section>" +
 
+      /* marquee: the same four notes repeated four times, so each
+         half of the track is wider than any screen and the loop
+         never shows an empty gap on either side */
       '<div class="marquee" aria-hidden="true"><div class="marquee-track">' +
-        "<span>Free delivery in Dhaka over ৳2,000</span><span>Cash on delivery available</span>" +
-        "<span>7 day easy returns</span><span>Use code AZMIRA10 for 10% off</span>" +
-        "<span>Free delivery in Dhaka over ৳2,000</span><span>Cash on delivery available</span>" +
-        "<span>7 day easy returns</span><span>Use code AZMIRA10 for 10% off</span>" +
+        (function () {
+          var notes = "<span>Free delivery in Dhaka over ৳2,000</span>" +
+            "<span>Cash on delivery available</span>" +
+            "<span>7 day easy returns</span>" +
+            "<span>Use code AZMIRA10 for 10% off</span>";
+          return notes + notes + notes + notes;
+        })() +
       "</div></div>" +
 
       '<section class="section"><div class="wrap">' +

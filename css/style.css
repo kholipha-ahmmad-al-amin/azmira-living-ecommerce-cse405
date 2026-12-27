@@ -1143,3 +1143,12 @@ html{scrollbar-width:thin;scrollbar-color:var(--forest) var(--surface-soft)}
 @media (max-width:640px){
   .hero-cta .btn{flex:1;padding:13px 8px;font-size:.95rem;min-height:52px}
 }
+
+/* marquee loop: spacing lives inside each note, so translating
+   the track by half its width lands exactly on the repeat */
+.marquee-track{gap:0;animation-duration:44s}
+.marquee-track span{padding:0 28px;position:relative}
+.marquee-track span::after{
+  content:"";position:absolute;right:-3px;top:50%;width:6px;height:6px;
+  border-radius:50%;background:var(--gold);transform:translateY(-50%);
+}
