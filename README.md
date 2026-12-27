@@ -96,7 +96,7 @@ The matrix lives in `js/data.js` under `permissions`.
 ### Brand identity, all hand coded SVG
 - Logo mark, full logo and light logo in `assets/brand/`, drawn with SVG paths
 - SVG favicon with PNG fallbacks and an Apple touch icon
-- 1200 by 630 Open Graph share image, SVG source plus PNG export,
+- 1200 by 1200 square Open Graph share image, square so WhatsApp previews show the whole design, SVG source plus PNG export,
   wired up with Open Graph and Twitter Card meta tags
 - Repeating arch and leaf SVG background pattern in the hero, login panel,
   student card, admin sidebar and footer
