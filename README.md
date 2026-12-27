@@ -102,10 +102,16 @@ The matrix lives in `js/data.js` under `permissions`.
   student card, admin sidebar and footer
 
 ### Design, motion and responsive layouts
-- Warm ivory, deep forest green and terracotta colour palette
-- Fraunces serif headings with Inter body text
-- Scroll reveal animations, marquee strip, card hover lift, image zoom
-- Smooth cart drawer, modal pop animation and toast notifications
+- Direction: a Dhaka boutique shelf. Warm ivory surfaces, deep forest green,
+  one terracotta accent, colour carried by the product photographs
+- Fraunces display type with Hind Siliguri, a Bangladeshi typeface, for body
+- The arch from the logo mark repeats in hero photo frames and category tiles
+- Motion that explains: hero headline lines rise in sequence, product rows
+  stagger in on scroll, the product photo flies to the cart button, numbers
+  count up, admin revenue bars grow with the best day highlighted
+- Thin scroll progress line, custom scrollbar in the store colours,
+  header that settles on scroll, view transition between pages
+- Smooth cart drawer, modal animation and toast notifications
 - Four layouts designed separately: mobile up to 640px, tablet 641px to
   1024px, laptop 1025px to 1440px including 1366px, desktop 1441px and wider
 - On phones the admin sidebar becomes a horizontal scroll menu and admin

@@ -217,7 +217,7 @@
 
   function bindProductActions(root) {
     $all("[data-add]", root).forEach(function (btn) {
-      btn.addEventListener("click", function () { addToCart(Number(btn.getAttribute("data-add")), 1); });
+      btn.addEventListener("click", function () { addToCart(Number(btn.getAttribute("data-add")), 1, btn); });
     });
     $all("[data-wish]", root).forEach(function (btn) {
       btn.addEventListener("click", function () { toggleWish(Number(btn.getAttribute("data-wish"))); });
@@ -230,7 +230,7 @@
     });
   }
 
-  function addToCart(id, qty) {
+  function addToCart(id, qty, sourceBtn) {
     var p = productById(id);
     if (!p) return;
     if (p.stock === 0) { toast("Sorry, this product is out of stock.", true); return; }
@@ -241,7 +241,8 @@
     renderHeader();
     renderCart();
     toast(p.name + " added to your cart.");
-    openCart();
+    if (flyToCart(sourceBtn)) setTimeout(openCart, 560);
+    else openCart();
   }
 
   function toggleWish(id) {
@@ -253,8 +254,10 @@
     render();
   }
 
-  /* reveal on scroll animation */
+  /* reveal on scroll, staggered inside each grid so a row
+     arrives as one movement instead of eight separate ones */
   var observer = null;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function initReveal() {
     if (observer) observer.disconnect();
     observer = new IntersectionObserver(function (entries) {
@@ -264,8 +267,85 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08 });
-    $all(".reveal").forEach(function (el) { observer.observe(el); });
+    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+    $all(".reveal").forEach(function (el, i) {
+      var parent = el.parentElement;
+      var siblings = parent ? Array.prototype.filter.call(parent.children, function (c) {
+        return c.classList && c.classList.contains("reveal");
+      }) : [];
+      var index = siblings.indexOf(el);
+      el.style.transitionDelay = (index > 0 ? Math.min(index, 7) * 70 : 0) + "ms";
+      observer.observe(el);
+    });
+    initCounters();
+    initTilt();
+  }
+
+  /* numbers count up once when they first appear */
+  function initCounters() {
+    $all("[data-count]").forEach(function (el) {
+      if (el.dataset.done) return;
+      el.dataset.done = "1";
+      var target = Number(el.getAttribute("data-count")) || 0;
+      if (reduceMotion) { el.textContent = target; return; }
+      var start = null;
+      function step(ts) {
+        if (!start) start = ts;
+        var p = Math.min((ts - start) / 900, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* a gentle tilt on product cards, pointer devices only */
+  function initTilt() {
+    if (reduceMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    $all(".product-card").forEach(function (card) {
+      if (card.dataset.tilt) return;
+      card.dataset.tilt = "1";
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = "perspective(900px) rotateX(" + (-y * 4).toFixed(2) +
+          "deg) rotateY(" + (x * 5).toFixed(2) + "deg) translateY(-4px)";
+      });
+      card.addEventListener("pointerleave", function () { card.style.transform = ""; });
+    });
+  }
+
+  /* the product photo flies to the cart button, then the
+     drawer opens, so the eye can follow where it went */
+  function flyToCart(sourceBtn) {
+    if (reduceMotion || !sourceBtn) return false;
+    var card = sourceBtn.closest(".product-card, .price-tag, .qv-body");
+    var img = card ? card.querySelector("img") : null;
+    var cartBtn = document.getElementById("cartBtn");
+    if (!img || !cartBtn) return false;
+    var from = img.getBoundingClientRect();
+    var to = cartBtn.getBoundingClientRect();
+    var clone = img.cloneNode();
+    clone.className = "fly-clone";
+    clone.style.left = from.left + "px";
+    clone.style.top = from.top + "px";
+    clone.style.width = from.width + "px";
+    clone.style.height = from.height + "px";
+    document.body.appendChild(clone);
+    requestAnimationFrame(function () {
+      clone.style.transform = "translate(" + (to.left + to.width / 2 - from.left - from.width / 2) + "px," +
+        (to.top + to.height / 2 - from.top - from.height / 2) + "px) scale(0.06)";
+      clone.style.opacity = "0.25";
+      clone.style.borderRadius = "50%";
+    });
+    setTimeout(function () {
+      clone.remove();
+      cartBtn.classList.remove("pop");
+      void cartBtn.offsetWidth;
+      cartBtn.classList.add("pop");
+    }, 720);
+    return true;
   }
 
   /* ---------- home ---------- */
@@ -289,27 +369,35 @@
     var cats = categories();
 
     app.innerHTML =
-      '<section class="hero"><div class="blob a"></div><div class="blob b"></div>' +
+      '<section class="hero">' +
         '<div class="hero-inner">' +
-          "<div>" +
-            "<h1>Beautiful things for <span class=\"accent\">everyday</span> living.</h1>" +
-            '<p class="lead">Fashion, electronics, home and beauty, hand picked in Dhaka and delivered to your door with care.</p>' +
-            '<div class="hero-cta">' +
-              '<button class="btn terra" data-nav="shop">Shop the collection</button>' +
-              '<button class="btn ghost" data-nav="about">Our story</button>' +
+          '<div class="hero-copy">' +
+            '<p class="hero-kicker hero-in" style="--d:0">A student run store from Dhaka</p>' +
+            '<h1>' +
+              '<span class="line"><span style="--d:1">Good things</span></span>' +
+              '<span class="line"><span style="--d:2">for the home</span></span>' +
+              '<span class="line"><span style="--d:3">you live in.</span></span>' +
+            "</h1>" +
+            '<p class="lead hero-in" style="--d:4">Fashion, electronics, home and beauty, ' +
+            "28 products picked one by one, delivered across Bangladesh with cash on delivery.</p>" +
+            '<div class="hero-cta hero-in" style="--d:5">' +
+              '<button class="btn terra" data-nav="shop">Shop the 28 products</button>' +
+              '<button class="btn ghost" data-nav="about">How this store works</button>' +
             "</div>" +
-            '<div class="hero-points">' +
-              "<div><strong>" + db.products.length + "+</strong><span>curated products</span></div>" +
-              "<div><strong>64</strong><span>districts delivered</span></div>" +
-              "<div><strong>7 days</strong><span>easy returns</span></div>" +
+            '<div class="hero-meta hero-in" style="--d:6">' +
+              "<span><strong data-count=\"" + db.products.length + "\">0</strong> products</span>" +
+              "<span><strong data-count=\"4\">0</strong> categories</span>" +
+              "<span><strong data-count=\"3\">0</strong> coupon codes</span>" +
             "</div>" +
           "</div>" +
           '<div class="hero-visual">' +
-            '<img class="hero-photo" src="assets/images/hero-store.jpg" alt="Inside the Azmira Living store">' +
-            '<div class="hero-card one"><img src="assets/images/handbag.jpg" alt="">' +
-              "<div><strong>Milano Leather Handbag</strong><span class=\"price\">" + taka(7850) + "</span></div></div>" +
-            '<div class="hero-card two"><img src="assets/images/smartwatch.jpg" alt="">' +
-              "<div><strong>PulseFit Smartwatch</strong><span class=\"price\">" + taka(9950) + "</span></div></div>" +
+            '<div class="arch-frame main"><img class="hero-photo" src="assets/images/hero-store.jpg" alt="Shelves inside the Azmira Living store"></div>' +
+            '<div class="arch-frame small"><img src="assets/images/hero-fashion.jpg" alt="A customer carrying shopping bags"></div>' +
+            '<div class="price-tag">' +
+              "<span>Milano Leather Handbag</span>" +
+              '<strong>' + taka(7850) + "</strong>" +
+              '<button class="tag-add" data-add="5">Add to cart</button>' +
+            "</div>" +
           "</div>" +
         "</div>" +
       "</section>" +
@@ -322,8 +410,8 @@
       "</div></div>" +
 
       '<section class="section"><div class="wrap">' +
-        '<div class="section-head reveal"><div><h2>Shop by category</h2>' +
-        "<p>Four small collections, each product chosen one by one.</p></div></div>" +
+        '<div class="section-head reveal"><span class="sec-index">01</span><div><h2>Shop by category</h2>' +
+        "<p>Four collections. Start with the room or the person you are buying for.</p></div></div>" +
         '<div class="cat-grid">' +
           cats.map(function (c) {
             return '<a href="#" class="cat-tile reveal" data-nav="shop" data-cat="' + esc(c.name) + '">' +
@@ -334,8 +422,8 @@
       "</div></section>" +
 
       '<section class="section" style="padding-top:0"><div class="wrap">' +
-        '<div class="section-head reveal"><div><h2>Most loved right now</h2>' +
-        "<p>The products our customers keep coming back for.</p></div>" +
+        '<div class="section-head reveal"><span class="sec-index">02</span><div><h2>Most reviewed</h2>' +
+        "<p>Ranked by how many customers rated them, not by what we want to push.</p></div>" +
         '<button class="btn ghost" data-nav="shop">View all products</button></div>' +
         '<div class="product-grid">' + featured.map(productCard).join("") + "</div>" +
       "</div></section>" +
@@ -354,8 +442,8 @@
       "</div></section>" +
 
       '<section class="section" style="padding-top:0"><div class="wrap">' +
-        '<div class="section-head reveal"><div><h2>New and premium picks</h2>' +
-        "<p>Fresh arrivals and the pieces we are most proud of.</p></div></div>" +
+        '<div class="section-head reveal"><span class="sec-index">03</span><div><h2>New and premium</h2>' +
+        "<p>The latest arrivals, and the pieces at the top of the shelf.</p></div></div>" +
         '<div class="product-grid">' + fresh.map(productCard).join("") + "</div>" +
       "</div></section>";
 
@@ -1037,29 +1125,42 @@
     var pad = 34, chartH = h - pad - 34, chartW = w - 16;
     var step = chartW / values.length;
     var barW = Math.min(54, step * 0.55);
-    ctx.strokeStyle = "#e5dccb";
-    ctx.lineWidth = 1;
-    for (var g = 0; g <= 4; g++) {
-      var y = 26 + chartH - (chartH * g / 4);
-      ctx.beginPath(); ctx.moveTo(8, y); ctx.lineTo(w - 8, y); ctx.stroke();
-    }
-    values.forEach(function (v, i) {
-      var bh = chartH * v / max;
+    var best = values.indexOf(max);
+    function frame(progress) {
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = "#e5dccb";
+      ctx.lineWidth = 1;
+      for (var g = 0; g <= 4; g++) {
+        var gy = 26 + chartH - (chartH * g / 4);
+        ctx.beginPath(); ctx.moveTo(8, gy); ctx.lineTo(w - 8, gy); ctx.stroke();
+      }
+      values.forEach(function (v, i) {
+      var bh = chartH * v / max * progress;
       var x = 8 + step * i + (step - barW) / 2;
       var yTop = 26 + chartH - bh;
-      ctx.fillStyle = i % 2 ? "#c96f4a" : "#123b2f";
+      ctx.fillStyle = i === best ? "#c96f4a" : "#123b2f";
       ctx.beginPath();
       if (ctx.roundRect) ctx.roundRect(x, yTop, barW, bh, [7, 7, 0, 0]);
       else ctx.rect(x, yTop, barW, bh);
       ctx.fill();
       ctx.fillStyle = "#68766e";
-      ctx.font = "600 11px Inter, sans-serif";
+      ctx.font = "600 11px Hind Siliguri, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(labels[i], x + barW / 2, h - 12);
       ctx.fillStyle = "#1d2a24";
-      ctx.font = "700 11px Inter, sans-serif";
+      ctx.font = "700 11px Hind Siliguri, sans-serif";
       ctx.fillText("৳" + Math.round(v / 1000) + "k", x + barW / 2, yTop - 6);
-    });
+      });
+    }
+    if (reduceMotion) { frame(1); return; }
+    var start = null;
+    function animate(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / 750, 1);
+      frame(1 - Math.pow(1 - p, 3));
+      if (p < 1) requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
   }
 
   function adminDashboard() {
@@ -1396,6 +1497,9 @@
     else if (view.name === "admin") adminView();
     else if (view.name === "about") aboutView();
     else homeView();
+    app.classList.remove("view-in");
+    void app.offsetWidth;
+    app.classList.add("view-in");
   }
 
   /* ---------- global events ---------- */
@@ -1423,6 +1527,15 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { closeModal(); closeCart(); }
   });
+
+  var header = document.querySelector(".site-header");
+  var progress = document.getElementById("scrollProgress");
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY;
+    header.classList.toggle("scrolled", y > 24);
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress) progress.style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
+  }, { passive: true });
 
   bindNav(document.querySelector(".site-header"));
   bindNav(document.querySelector(".site-footer"));

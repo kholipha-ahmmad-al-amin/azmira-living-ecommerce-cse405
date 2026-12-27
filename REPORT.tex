@@ -44,9 +44,9 @@
 \setlength{\parindent}{0pt}
 
 \titleformat{\section}{\Large\bfseries\color{forest}}{\thesection}{0.7em}{}
-  [\vspace{-4pt}{\color{terra}\titlerule[1.1pt]}]
+  [\vspace{3pt}{\color{terra}\titlerule[1.1pt]}]
 \titleformat{\subsection}{\large\bfseries\color{forest}}{\thesubsection}{0.7em}{}
-\titlespacing{\section}{0pt}{20pt}{8pt}
+\titlespacing{\section}{0pt}{22pt}{10pt}
 \titlespacing{\subsection}{0pt}{14pt}{5pt}
 
 \pagestyle{fancy}
@@ -267,9 +267,10 @@ letter A shaped like a shopping bag, with a small leaf at the top for the
   \item \code{assets/brand/og-image.svg} and \code{og-image.png}: 1200 by 630 share image
         shown when the live link is shared on Facebook, Messenger, WhatsApp or LinkedIn.
         Open Graph and Twitter Card meta tags in \code{index.html} point to it.
-  \item \code{assets/brand/bg-pattern.svg}: repeating arch and leaf background pattern
-        used in the hero, with a light version on the login panel, student card,
-        admin sidebar and footer.
+  \item \code{assets/brand/bg-pattern.svg}: repeating arch and leaf background pattern,
+        with a light version kept for dark surfaces. The arch shape from the logo
+        mark is the signature of the design: hero photographs and category tiles
+        use arch shaped frames.
   \item \code{assets/brand/adust-logo.png}: the current official ADUST seal,
         taken from the university website at \url{https://adust.edu.bd},
         used on the cover page of this report.
@@ -311,6 +312,16 @@ Desktop & 1441px and wider &
 \end{tabularx}
 \caption{The four responsive layouts.}
 \end{table}
+
+The visual direction is a Dhaka boutique shelf: warm ivory surfaces, deep
+forest green and one terracotta accent, Fraunces display type with Hind
+Siliguri, a Bangladeshi typeface, for body text. Motion is used where it
+explains something: hero headline lines rise in sequence, product rows
+stagger in on scroll, the product photo flies to the cart button when an
+item is added, numbers count up, and the admin revenue bars grow with the
+best day highlighted. A thin scroll progress line and a custom scrollbar in
+the store colours finish the interface. Reduced motion settings turn all of
+this off.
 
 Every layout was tested in a real browser at 390, 768, 1366 and 1920 pixel
 widths. The home page, shop, login, checkout and admin panel were checked for
