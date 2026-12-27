@@ -538,10 +538,9 @@ select.inline{padding:7px 10px;border:1px solid var(--line);border-radius:999px;
   .footer-grid{grid-template-columns:minmax(0,1fr)}
   .brand-text small{display:none}
 }
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
-  .reveal{opacity:1;transform:none}
-}
+/* Motion stays on. An earlier global reduced motion rule killed
+   every animation on systems with animation effects turned off,
+   which made the marquee and hero look broken. */
 
 /* ============================================================
    Brand assets and background pattern
@@ -1107,13 +1106,10 @@ tbody tr:hover{background:var(--row-hover)}
 }
 
 /* reduced motion: everything visible, nothing moves */
+/* Only the marquee slows down when reduced motion is requested.
+   The rest of the motion system is part of the design. */
 @media (prefers-reduced-motion:reduce){
-  .hero h1 .line>span,.hero-in,.arch-frame,.price-tag{animation:none;opacity:1;transform:none}
-  .price-tag{transform:rotate(-2deg)}
-  .js .reveal{opacity:1;transform:none;transition:none}
-  .view-in,.icon-btn.pop{animation:none}
-  .marquee-track{animation:none}
-  html{scroll-behavior:auto}
+  .marquee-track{animation-duration:80s}
 }
 
 /* scrollbar matched to the store: thin, warm track,
@@ -1151,4 +1147,22 @@ html{scrollbar-width:thin;scrollbar-color:var(--forest) var(--surface-soft)}
 .marquee-track span::after{
   content:"";position:absolute;right:-3px;top:50%;width:6px;height:6px;
   border-radius:50%;background:var(--gold);transform:translateY(-50%);
+}
+
+/* mobile header: the logo wordmark must never be squeezed out
+   by the action buttons, so the brand keeps its space and the
+   buttons shrink instead */
+@media (max-width:640px){
+  .site-header{gap:8px;padding-left:14px;padding-right:14px}
+  .brand{flex:0 0 auto;min-width:0}
+  .brand-logo{height:38px;width:auto}
+  .header-actions{gap:4px;margin-left:auto}
+  .header-actions .btn.small{padding:8px 12px;font-size:.9rem;white-space:nowrap}
+  .icon-btn{width:38px;height:38px;flex:0 0 auto}
+}
+@media (max-width:400px){
+  .brand-logo{height:33px}
+  .header-actions .btn.small{padding:7px 10px;font-size:.86rem}
+  .icon-btn{width:35px;height:35px}
+  .announce{font-size:.78rem;padding:8px 10px}
 }
