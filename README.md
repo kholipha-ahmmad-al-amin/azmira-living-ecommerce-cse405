@@ -1,0 +1,148 @@
+# Azmira Living - Premium E-Commerce Website
+
+A complete e-commerce website built with **vanilla HTML, CSS and JavaScript**.
+No framework, no build step, no package install. Open `index.html` and it runs.
+
+Live demo: https://azmira-living-cse405.pages.dev/
+
+## Student information
+
+| Item | Details |
+|---|---|
+| Student Name | Azmira Akter |
+| Student ID | 222-0253-203 |
+| Department | Department of CSE |
+| University | Atish Dipankar University of Science and Technology |
+| Course | CSE405 |
+
+## Demo accounts (ID and password)
+
+Use these accounts to test every role. The login page also has one-click
+buttons that fill these in for you.
+
+| Role | Email (ID) | Password | What this role can do |
+|---|---|---|---|
+| Admin (Azmira Akter) | `azmira@student.adust.edu.bd` | `Azmira@405` | Everything: dashboard, products, orders, users and roles, coupons, store settings |
+| Admin | `admin@azmiraliving.shop` | `Admin@405` | Same full access as above |
+| Manager | `manager@azmiraliving.shop` | `Manager@405` | Dashboard, add and edit products, update order status. Cannot delete products, manage users or change settings |
+| Customer | `customer@azmiraliving.shop` | `Customer@405` | Shop, cart, wishlist, checkout, own orders and profile |
+
+You can also register a new account from the website. New accounts always
+start with the customer role. An admin can promote any user later from
+Admin Panel, then Users and roles.
+
+Coupon codes to try at the cart: `AZMIRA10` (10% off), `STUDENT15` (15% off),
+`WELCOME5` (5% off).
+
+## How to run
+
+Option 1, simplest: double click `index.html` and it opens in the browser.
+
+Option 2, local server (recommended for presentation):
+
+```bash
+cd azmira-ecommerce-cse405
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000` in the browser.
+
+## Features
+
+### Storefront
+- Premium hero section with floating product cards and motion
+- Shop by category: Fashion, Electronics, Home, Beauty (28 products)
+- Live search, category filter, price range slider and sorting
+- Product quick view with quantity picker and related products
+- Wishlist with heart toggle on every product
+- Cart drawer with quantity controls, free delivery progress bar and coupons
+- Checkout with Cash on Delivery, bKash and Card options
+- Order confirmation page, stock reduces automatically after an order
+
+### Accounts and profile
+- Register, login and logout with form validation
+- Profile page with student information for the admin account
+- My orders, wishlist and edit profile tabs
+
+### Admin panel
+- Dashboard with revenue, orders, products and users statistics
+- Revenue chart drawn with plain Canvas JavaScript
+- Low stock alerts and latest orders
+- Product management: add, edit and delete (delete is admin only)
+- Order management: Pending, Processing, Shipped, Delivered, Cancelled
+- Coupon management: add, turn on or off, delete
+- User management: change any user role (admin only)
+- Store settings: announcement text, delivery fee, free delivery limit
+- Reset demo data button, useful before a class presentation
+
+### Role based access control (RBAC)
+Every protected action checks the permission list before it runs.
+The matrix lives in `js/data.js` under `permissions`.
+
+| Permission | Admin | Manager | Customer | Guest |
+|---|---|---|---|---|
+| Browse and search | Yes | Yes | Yes | Yes |
+| Cart and wishlist | Yes | Yes | Yes | Yes |
+| Checkout | Yes | Yes | Yes | No |
+| Own orders and profile | Yes | Yes | Yes | No |
+| Admin dashboard | Yes | Yes | No | No |
+| Add and edit products | Yes | Yes | No | No |
+| Delete products | Yes | No | No | No |
+| Update order status | Yes | Yes | No | No |
+| Manage coupons | Yes | View only | No | No |
+| Manage users and roles | Yes | No | No | No |
+| Store settings | Yes | No | No | No |
+
+### Design and motion
+- Warm ivory, deep forest green and terracotta colour palette
+- Fraunces serif headings with Inter body text
+- Scroll reveal animations, marquee strip, card hover lift, image zoom
+- Smooth cart drawer, modal pop animation and toast notifications
+- Fully responsive, with a collapsible menu on phones
+- Reduced motion support for users who prefer less animation
+
+### Data handling
+Cart, wishlist, users, products, orders, coupons and settings are stored in
+the browser `localStorage`. The first visit loads seed data from `js/data.js`.
+After that, every change is saved and survives a page refresh.
+
+## Project structure
+
+```
+azmira-ecommerce-cse405/
+  index.html            Page shell, header, footer, cart drawer, modal
+  css/
+    style.css           All styles, design tokens in :root
+  js/
+    data.js             Seed products, users, orders, coupons, RBAC matrix
+    app.js              Store logic, routing, auth, checkout, admin panel
+  assets/
+    images/             Product and hero images (Unsplash, free to use)
+  REPORT.html           Print ready project report for file submission
+  IMAGE-CREDITS.md      Image sources and licence note
+  README.md             This file
+```
+
+## Technology used
+
+- HTML5 semantic markup
+- CSS3 with custom properties, Grid, Flexbox, transitions and keyframes
+- Vanilla JavaScript (ES5 style, works from a plain file open)
+- Canvas API for the admin revenue chart
+- localStorage for data persistence
+- Google Fonts: Fraunces and Inter, with system font fallbacks offline
+
+## Notes for presentation
+
+1. Start on the home page, then open Shop and try search and filters.
+2. Add a product to the cart and apply coupon `AZMIRA10`.
+3. Sign in as the customer and place an order.
+4. Sign out, sign in as manager and show that delete, users and settings
+   are not available for that role.
+5. Sign in as Azmira (admin) and show the full dashboard, user role change
+   and store settings.
+6. If the data looks messy after testing, use Admin Panel, Store settings,
+   then Reset demo data.
+
+Prepared by Azmira Akter, Student ID 222-0253-203, Department of CSE,
+Atish Dipankar University of Science and Technology, for CSE405.
